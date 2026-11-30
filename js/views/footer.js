@@ -30,9 +30,7 @@
 
         <div class="a col-h" ${P(517.15, 402.54, 331.7, ';color:var(--green-on-navy-2)')}>Telefones</div>
         <div class="a col-t" ${P(517.15, 434.68, 331.7)}>
-          <a href="tel:+555132314848">RS Porto Alegre: (51) 3231 4848</a><br>
-          <a href="tel:+551148580938">SP São Paulo: (11) 4858 0938</a><br>
-          <a href="tel:+557128860206">BA Salvador: (71) 2886 0206</a>
+          <a href="tel:+551148580938">SP São Paulo: (11) 4858 0938</a>
         </div>
 
         <div class="a col-h" ${P(882.61, 402.54, 437.3, ';color:var(--green-on-navy-3)')}>Dúvidas? Entre em contato!</div>
