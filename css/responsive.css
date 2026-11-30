@@ -26,10 +26,11 @@
   .d-icon { width: 160px; margin: 0 auto; }
   .detail-name { font-size: 18px !important; margin: 4px 0 24px; }
   .ptxt.a { width: 100%; font-size: 15px; }
-  .cta { width: 100%; height: auto !important; padding: 24px 18px; margin-top: 28px; text-align: center; }
+  /* faixa "Como se realiza…": cada linha cabe inteira (fonte proporcional à largura da tela), sem palavra sozinha */
+  .cta { width: 100%; height: auto !important; padding: 22px 14px; margin-top: 28px; text-align: center; border-radius: 44px; }
   .cta .a { position: static !important; width: auto; }
-  .cta .c1 { font-size: 18px; }
-  .cta .c2 { font-size: 24px; }
+  .cta .c1 { font-size: clamp(13px, 4vw, 18px); white-space: nowrap; }
+  .cta .c2 { font-size: clamp(17px, 5.4vw, 26px); white-space: nowrap; }
   .watch { font-size: 14px !important; margin: 24px 0 12px; }
   .video { position: relative; left: 0; top: 0; width: 100%; height: auto !important; aspect-ratio: 16 / 9; }
   .yt-play { --u: 0.55px; }

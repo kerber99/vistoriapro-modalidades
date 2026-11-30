@@ -50,7 +50,7 @@
 .pbox-in { min-height: 0; overflow: hidden; border-radius: inherit; }
 .pcontent {
   display: grid; grid-template-columns: calc(338 * var(--u)) 1fr; align-items: start;
-  padding: calc(88.5 * var(--u)) calc(30.3 * var(--u)) calc(60 * var(--u)) 0;
+  padding: calc(88.5 * var(--u)) calc(63 * var(--u)) calc(60 * var(--u)) 0;
   opacity: 0; transform: translateY(calc(-14 * var(--u))); visibility: hidden;
   transition: opacity .2s ease, transform .2s ease, visibility 0s .6s;
 }

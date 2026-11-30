@@ -75,7 +75,7 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
    A posição é automática (a ordem da lista preenche a grade). Se a última linha ficar cheia, ajuste `grade.linhas` em `data/config.js`
    (ex.: `[4, 4, 4, 4]` ou `[4, 4, 4, 3, 1]`); `passoX`/`passoY` mudam os espaçamentos.
 2. `assets/icons/home/<id>.png` (ícone da grade) e `assets/icons/detail/<id>.png` (ícone na página).
-3. `data/conteudo.js`: crie a chave `"minha-modalidade"` com `antiga`, `nova` e `alinhar`.
+3. `data/conteudo.js`: crie a chave `"minha-modalidade"` com `antiga` e `nova` (`alinhar` é opcional).
 4. Abra `#/minha-modalidade` para testar.
 
 ### 3.3 Mexer no CSS sem quebrar o layout

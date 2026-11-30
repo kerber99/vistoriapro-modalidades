@@ -20,7 +20,7 @@
         <div class="pbox"><div class="pbox-in">
           <div class="pcontent" id="corpo-${cls}" role="region" aria-labelledby="pill-${cls}">
             <div class="pic"><img src="${asset('icons/detail/' + m.id + '.png')}" alt=""><div class="nm">${esc(m.nome)}</div></div>
-            <div class="ptxt ${alinhamento === 's' ? 's' : 'j'}">${md(texto)}</div>
+            <div class="ptxt ${alinhamento === 'j' ? 'j' : 's'}">${md(texto)}</div>
           </div>
         </div></div>
       </section>`;
@@ -48,8 +48,8 @@
     const botoes = c.botoes || [];
 
     const aba = `
-      <div class="a tab navy" style="${pos(345, 0, 698.3)};height:calc(172.7 * var(--u))">
-        <a class="a logo-link" style="${pos(129.5, 47.7, 418)}" href="#/" aria-label="VistoriaPro - início"><img src="${asset('logo-white.png')}" alt="VistoriaPro"></a>
+      <div class="a tab navy" style="${pos(333.9, 0, 698.3)};height:calc(172.7 * var(--u))">
+        <a class="a logo-link" style="${pos(140.6, 47.7, 417)}" href="#/" aria-label="VistoriaPro - início"><img src="${asset('logo-white.png')}" alt="VistoriaPro"></a>
       </div>`;
 
     const topo = c.antiga
@@ -64,7 +64,7 @@
            ${aba}
            <img class="a d-icon" style="${pos(154.5, 321.35, 250)}" src="${asset('icons/detail/' + m.id + '.png')}" alt="">
            <div class="a t detail-name" style="${pos(128.6, 573.6, 301.1)};--fs:36.3">${esc(m.nome)}</div>
-           <div class="a ptxt j" style="${pos(529.6, 292.8, 725.8)}">${md(c.texto || '')}</div>
+           <div class="a ptxt s" style="${pos(529.6, 292.8, 725.8)}">${md(c.texto || '')}</div>
            ${botoes.map((b, i) => `<a class="a btn-verde" style="${pos(i ? 684 : 107, 847, i ? 574 : 541)};height:calc(147 * var(--u))" href="${esc(/^(https?:|mailto:|tel:|\/)/.test(b.href) ? b.href : asset(b.href))}" target="_blank" rel="noopener">${esc(b.texto)}</a>`).join('')}
          </div>`;
 

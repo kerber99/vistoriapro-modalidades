@@ -69,7 +69,7 @@ Todo o JavaScript vive no objeto global **`window.VP`** (sem `import`/`export`, 
 
 ### Mudar um texto
 Edite `data/conteudo.js`. Formato: `**negrito**`, linha em branco = novo parágrafo, quebra simples = `<br>`.
-`alinhar: ['j','s']` define o alinhamento dos dois painéis (`j` = justificado, `s` = esquerda).
+O texto fica alinhado à esquerda (mais legível); para justificar, use `alinhar: ['j','j']` (painel antigo, painel novo).
 Treinamento usa `texto` + `botoes: [{ texto, href }]` (botões verdes).
 
 ### Adicionar uma modalidade
