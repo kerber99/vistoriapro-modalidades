@@ -9,11 +9,24 @@
   border-radius: min(90px, 6.59vw) min(90px, 6.59vw) 0 0;
 }
 .foot h2 { font-weight: 300; text-align: center; letter-spacing: -0.032em; line-height: 1.02; font-size: calc(80.13 * var(--u)); }
-.foot h2 span {
-  display: block; color: var(--green-dark);
-  background: linear-gradient(90deg, #00874a 0%, #38b54a 50%, #a0f14f 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Efeito de degradê no texto, igual ao do Canva. As medidas estão em "em" (proporcionais ao tamanho da fonte),
+   a partir do canto superior esquerdo de cada palavra (por isso cada uma é um bloco que se ajusta ao texto). */
+.foot h2 span { display: block; width: max-content; margin: 0 auto; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .foot h2 span {
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+/* "Uma solução": branco no centro do efeito e cinza (#b8b8b8) nas bordas, que escurece de leve para a direita */
+.foot h2 .uma {
+  color: #fff; /* navegador sem recorte de degradê: fica branco liso */
+  background-image: radial-gradient(circle 6.27em at 2em 2em, #ffffff 0%, #b8b8b8 100%);
+}
+/* "Compuletra": verde escuro → verde → verde-limão; a palavra usa só a primeira parte do degradê */
+.foot h2 .comp {
+  color: var(--green-dark);
+  background-image: linear-gradient(90deg, #00874a 2em, #38b54a 4.97em, #a0f14f 7.94em);
 }
 .foot .col-h { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: calc(16.68 * var(--u)); line-height: 1.5; }
 .foot .col-t { font-size: calc(16.68 * var(--u)); line-height: 1.5; font-weight: 400; }

@@ -14,7 +14,7 @@
     <footer class="sec foot-sec foot">
       <div class="stage" style="--h:${h}">
         <img class="a selo" ${P(566, 36, 234)} src="${asset('pill-compuletra.png')}" alt="Compuletra">
-        <h2 class="a" ${P(381.95, 109.55, 602.1)}>Uma solução<span>Compuletra</span></h2>
+        <h2 class="a" ${P(381.95, 109.55, 602.1)}><span class="uma">Uma solução</span><span class="comp">Compuletra</span></h2>
         <img class="a flogo" ${P(568.36, 296.34, 229.29)} src="${asset('logo-white.png')}" alt="VistoriaPro">
 
         <div class="a col-h" ${P(101.46, 402.54, 331.7, ';color:var(--green-light)')}>Endereço</div>
