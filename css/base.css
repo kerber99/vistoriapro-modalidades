@@ -29,6 +29,10 @@ img { display: block; max-width: 100%; height: auto; }
 picture { display: contents; }
 
 /* Acessibilidade: anel de foco para quem navega por teclado; texto só para leitores de tela */
+/* Sem o retângulo claro que o celular desenha ao tocar (o retorno visual do toque é feito pelo :active de cada botão) */
+a, button { -webkit-tap-highlight-color: transparent; }
+.foot a:active, .logo-link:active { opacity: .7; }
+
 a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 h1:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

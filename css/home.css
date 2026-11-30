@@ -38,7 +38,6 @@
 .item img {
   transform-origin: 50% 60%;
   transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), filter .3s ease;
-  will-change: transform;
 }
 .item .lbl {
   transition: color .25s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1), text-decoration-color .25s ease;
