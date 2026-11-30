@@ -62,8 +62,8 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
 ```js
 "revenda": {
   "antiga": "**Modalidade:** Vistoria de Identificação Veicular\n\n**Local que era feito:** ...",
-  "nova":   "**Tipo:** Segurança Veicular\n\n**Valor:** Conforme tabela vigente do Detran-SP. ...",
-  "alinhar": ["j", "s"]   // alinhamento dos dois painéis: j = justificado, s = esquerda
+  "nova":   "**Tipo:** Segurança Veicular\n\n**Valor:** Conforme tabela vigente do Detran-SP. ..."
+  // opcional: "alinhar": ["j", "j"]  → justifica o texto dos painéis (padrão: à esquerda)
 }
 ```
 4. Salve, `Ctrl+F5`, abra `#/revenda` e clique nos dois botões coloridos para conferir.
