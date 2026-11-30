@@ -226,6 +226,20 @@
     box-shadow: 0 calc(14 * var(--u)) calc(24 * var(--u)) rgba(0, 58, 97, .3);
   }
   .back:active { transform: scale(.97); transition-duration: .1s; }
+  /* Botões verdes (página Treinamento) */
+  .btn-verde {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(90deg, #00874a 0%, #38b54a 50%, #a0f14f 100%);
+    border-radius: calc(101 * var(--u)); padding: 0 calc(24 * var(--u));
+    color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .12em;
+    font-size: calc(34 * var(--u)); line-height: 1.25;
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease, filter .25s ease;
+  }
+  .btn-verde:hover, .btn-verde:focus-visible {
+    transform: translateY(calc(-4 * var(--u))) scale(1.03); filter: brightness(1.06);
+    box-shadow: 0 calc(14 * var(--u)) calc(24 * var(--u)) rgba(0, 135, 74, .35); outline: 0;
+  }
+  .btn-verde:active { transform: scale(.98); transition-duration: .1s; }
   .logo-link { display: block; transition: transform .3s ease, opacity .3s ease; }
   .logo-link:hover { transform: scale(1.03); opacity: .9; }
   .foot a { transition: color .2s ease; }
@@ -363,6 +377,7 @@
     .video { position: relative; left: 0; top: 0; width: 100%; height: auto !important; aspect-ratio: 16 / 9; }
     .yt-play { --u: 0.55px; }
     .back { width: 220px; height: 50px; font-size: 16px; margin: 28px auto 0; }
+    .btn-verde { width: 100%; height: auto !important; min-height: 56px; padding: 14px 22px; margin-top: 14px; font-size: 16px; border-radius: 30px; }
 
     /* painéis recolhíveis em coluna: botão no topo, o painel desce por baixo dele */
     .flow > *, .flow > * * { --u: 1px; }
@@ -527,6 +542,7 @@
 
   function detail(m) {
     const c = (window.CONTEUDO || {})[m.id] || {};
+    const botoes = c.botoes || [];
     const tab = `
       <div class="a tab navy" style="${pos(345, 0, 698.3)};height:calc(172.7 * var(--u))">
         <a class="a logo-link" style="${pos(129.5, 47.7, 418)}" href="#/" aria-label="VistoriaPro - início"><img src="assets/logo-white.png" alt="VistoriaPro"></a>
@@ -556,11 +572,12 @@
              ${painel('nova', 'Nova modalidade', c.nova, (c.alinhar || [])[1])}
            </div>
          </div>`
-      : `<div class="stage" style="--h:1209">
+      : `<div class="stage" style="--h:${botoes.length ? 1064 : 900}">
            ${tab}
            <img class="a d-icon" style="${pos(154.5, 321.35, 250)}" src="assets/icons/detail/${m.id}.png" alt="">
            <div class="a t detail-name" style="${pos(128.6, 573.6, 301.1)};--fs:36.3">${esc(m.nome)}</div>
            <div class="a ptxt j" style="${pos(529.6, 292.8, 725.8)}">${md(c.texto || '')}</div>
+           ${botoes.map((b, i) => `<a class="a btn-verde" style="${pos(i ? 684 : 107, 847, i ? 574 : 541)};height:calc(147 * var(--u))" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.texto)}</a>`).join('')}
          </div>`;
 
     const video = `
