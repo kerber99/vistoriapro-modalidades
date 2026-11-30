@@ -24,7 +24,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 .panel.antiga .pill { background: #f71111; }
-.panel.nova .pill { background: linear-gradient(90deg, #00874a 0%, #38b54a 50%, #a0f14f 100%); }
+/* verde mais fechado atrás do texto branco (contraste ≥ 3:1); o verde-limão fica só na ponta, onde está a seta */
+.panel.nova .pill { background: linear-gradient(90deg, #00874a 0%, #2b9d48 50%, #3aa84a 75%, #a0f14f 100%); }
 .pill:hover, .pill:focus-visible {
   transform: translateY(calc(-3 * var(--u))) scale(1.015); filter: brightness(1.07);
   box-shadow: 0 calc(12 * var(--u)) calc(24 * var(--u)) rgba(0, 58, 97, .28);
@@ -67,6 +68,7 @@
 .ptxt.j { text-align: justify; }
 .ptxt b { font-weight: 700; }
 .stage > .ptxt.a { margin: 0; }
+.d-icon img { width: 100%; height: auto; }
 .detail-name { text-align: center; color: var(--navy); font-weight: 400; }
 .cta { background: var(--navy); border-radius: calc(101 * var(--u)); }
 .cta .c1 { color: #fff; font-weight: 700; text-align: center; letter-spacing: 0; line-height: 1.5; }
@@ -89,15 +91,17 @@
 /* Botões verdes (página Treinamento) */
 .btn-verde {
   display: flex; align-items: center; justify-content: center; text-align: center;
-  background: linear-gradient(90deg, #00874a 0%, #38b54a 50%, #a0f14f 100%);
+  background: linear-gradient(90deg, #00874a 0%, #2b9d48 50%, #3d9c46 100%); /* texto branco com contraste ≥ 3:1 */
   border-radius: calc(101 * var(--u)); padding: 0 calc(24 * var(--u));
-  color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .12em;
+  flex-direction: column; color: #fff; font-weight: 600; text-decoration: none;
   font-size: calc(34 * var(--u)); line-height: 1.25;
   transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease, filter .25s ease;
 }
+.btn-verde .btn-txt { text-decoration: underline; text-underline-offset: .12em; }
+.btn-verde .btn-det { margin-top: .25em; font-size: .62em; font-weight: 500; letter-spacing: .02em; }
 .btn-verde:hover, .btn-verde:focus-visible {
   transform: translateY(calc(-4 * var(--u))) scale(1.03); filter: brightness(1.06);
-  box-shadow: 0 calc(14 * var(--u)) calc(24 * var(--u)) rgba(0, 135, 74, .35); outline: 0;
+  box-shadow: 0 calc(14 * var(--u)) calc(24 * var(--u)) rgba(0, 135, 74, .35);
 }
 .btn-verde:active { transform: scale(.98); transition-duration: .1s; }
 .logo-link { display: block; transition: transform .3s ease, opacity .3s ease; }

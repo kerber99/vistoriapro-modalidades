@@ -4,7 +4,7 @@
   "antiga" e "nova" preenchem os dois painéis (rosa e verde). Texto sempre alinhado à esquerda (mais legível);
   para justificar um painel, adicione "alinhar": ["j", "j"] (antiga, nova) na modalidade.
   Para editar o conteúdo, basta trocar o texto aqui, sem mexer no código (js/).
-  Páginas com "botoes" (ex.: treinamento) mostram botões verdes: { texto, href }. href pode ser um link completo (https://…) ou o nome de um arquivo da pasta assets/ (ex.: o PDF do passo a passo).
+  Páginas com "botoes" (ex.: treinamento) mostram botões verdes: { texto, href, detalhe }. "detalhe" (opcional) é uma linha pequena abaixo do texto, ex.: tipo e tamanho do arquivo. href pode ser um link completo (https://…) ou o nome de um arquivo da pasta assets/ (ex.: o PDF do passo a passo).
   Em um app real, este objeto pode vir de uma API: basta preencher window.VP.conteudo antes de iniciar (VP.init).
 */
 window.VP = window.VP || {};
@@ -54,6 +54,7 @@ window.VP.conteudo = {
     "botoes": [
       {
         "texto": "Passo a Passo Instalação do Aplicativo",
+        "detalhe": "PDF · 9 MB",
         "href": "passo-a-passo-aplicativo.pdf"
       },
       {

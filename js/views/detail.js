@@ -19,7 +19,7 @@
         </button>
         <div class="pbox"><div class="pbox-in">
           <div class="pcontent" id="corpo-${cls}" role="region" aria-labelledby="pill-${cls}">
-            <div class="pic"><img src="${asset('icons/detail/' + m.id + '.png')}" alt=""><div class="nm">${esc(m.nome)}</div></div>
+            <div class="pic">${VP.icone('detail', m.id, 450, 750, '(max-width: 760px) 150px, 240px', 'width="240" height="240" loading="lazy"')}<div class="nm">${esc(m.nome)}</div></div>
             <div class="ptxt ${alinhamento === 'j' ? 'j' : 's'}">${md(texto)}</div>
           </div>
         </div></div>
@@ -49,7 +49,7 @@
 
     const aba = `
       <div class="a tab navy" style="${pos(333.9, 0, 698.3)};height:calc(172.7 * var(--u))">
-        <a class="a logo-link" style="${pos(140.6, 47.7, 417)}" href="#/" aria-label="VistoriaPro - início"><img src="${asset('logo-white.png')}" alt="VistoriaPro"></a>
+        <a class="a logo-link" style="${pos(140.6, 47.7, 417)}" href="#/" aria-label="VistoriaPro - início"><img src="${asset('logo-white.png')}" alt="VistoriaPro" width="688" height="140"></a>
       </div>`;
 
     const topo = c.antiga
@@ -62,14 +62,15 @@
          </div>`
       : `<div class="stage" style="--h:${botoes.length ? 1064 : 900}">
            ${aba}
-           <img class="a d-icon" style="${pos(154.5, 321.35, 250)}" src="${asset('icons/detail/' + m.id + '.png')}" alt="">
+           <div class="a d-icon" style="${pos(154.5, 321.35, 250)}">${VP.icone('detail', m.id, 450, 750, '(max-width: 760px) 160px, 250px', 'width="250" height="250"')}</div>
            <div class="a t detail-name" style="${pos(128.6, 573.6, 301.1)};--fs:36.3">${esc(m.nome)}</div>
            <div class="a ptxt s" style="${pos(529.6, 292.8, 725.8)}">${md(c.texto || '')}</div>
-           ${botoes.map((b, i) => `<a class="a btn-verde" style="${pos(i ? 684 : 107, 847, i ? 574 : 541)};height:calc(147 * var(--u))" href="${esc(/^(https?:|mailto:|tel:|\/)/.test(b.href) ? b.href : asset(b.href))}" target="_blank" rel="noopener">${esc(b.texto)}</a>`).join('')}
+           ${botoes.map((b, i) => `<a class="a btn-verde" style="${pos(i ? 684 : 107, 847, i ? 574 : 541)};height:calc(147 * var(--u))" href="${esc(/^(https?:|mailto:|tel:|\/)/.test(b.href) ? b.href : asset(b.href))}" target="_blank" rel="noopener"><span class="btn-txt">${esc(b.texto)}</span>${b.detalhe ? `<small class="btn-det">${esc(b.detalhe)}</small>` : ''}</a>`).join('')}
          </div>`;
 
     VP.app.innerHTML = `
       <section class="sec detail-sec">
+        <h1 class="sr-only">${esc(m.nome)}: modalidade antiga e nova</h1>
         ${topo}
         <!-- Parte de baixo: "Como se realiza...", vídeo e botão voltar -->
         <div class="stage" style="--h:1176">

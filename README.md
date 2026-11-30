@@ -140,6 +140,14 @@ do `index.html` (menos `js/dev-local.js`). Se os arquivos ficarem em outra pasta
 
 ---
 
+## Acessibilidade e desempenho (já feitos)
+
+- Ícones em WebP (menor no celular), com PNG de reserva; imagens com tamanho declarado e carregamento sob demanda.
+- Toques de pelo menos 44 px nos telefones/e-mail do rodapé; fontes do rodapé e dos nomes dos ícones maiores no celular.
+- Contraste mínimo (WCAG) nos verdes; anel de foco visível em links e botões; título (`h1`) em cada página e foco levado a ele ao navegar.
+- Pré-visualização do link (Open Graph), cor do navegador no celular, favicon e versão (`?v=`) nos arquivos para atualizar o cache.
+- Ao mudar o endereço do site, atualize `og:url` e `og:image` no `index.html`.
+
 ## Publicação
 
 GitHub Pages a partir da branch `main` (pasta raiz). Cada `git push` republica em ~1–2 min.

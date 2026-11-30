@@ -26,7 +26,7 @@
       const tam = m.tamanho || 200, p = posicoes[i] || { cx: 0, cy: 0 };
       return `
       <a class="a item" href="#/${m.id}" aria-label="${esc(m.nome)}" style="${pos((p.cx - tam / 2).toFixed(2), (p.cy - tam / 2).toFixed(2), tam)};--i:${i}">
-        <img src="${asset('icons/home/' + m.id + '.png')}" alt="" width="${tam}" height="${tam}">
+        ${VP.icone('home', m.id, 300, 600, '(max-width: 760px) 120px, 200px', `width="${tam}" height="${tam}"${i >= 9 ? ' loading="lazy"' : ''}`)}
         <span class="a lbl t ${m.plain ? 'plain' : ''}" style="${pos(tam / 2 - 100, tam / 2 + 99.4, 200)};--fs:20.49">${VP.rotulosHome[m.id] || esc(m.nome)}</span>
       </a>`;
     }).join('');
@@ -36,7 +36,7 @@
         <div class="stage" style="--h:575">
           <div class="a glow"></div>
           <div class="a tab" style="${pos(333.9, 0, 698.3)};height:calc(172.7 * var(--u))">
-            <img class="a" style="${pos(140.6, 47.7, 417)}" src="${asset('logo-color.png')}" alt="VistoriaPro">
+            <img class="a" style="${pos(140.6, 47.7, 417)}" src="${asset('logo-color.png')}" alt="VistoriaPro" width="1251" height="254">
           </div>
           <h1 class="a t l1" style="${pos(0, 267.9, 1366)};--fs:50.74;--lh:1.21;text-align:center">O que mudou em cada</h1>
           <div class="a t l2" style="${pos(0, 320.4, 1366)};--fs:90.07;--lh:1.21">modalidade?</div>

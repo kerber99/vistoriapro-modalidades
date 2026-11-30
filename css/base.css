@@ -11,6 +11,9 @@
   --blue: #06a6f0;
   --green-dark: #00874a;
   --green-mid: #38b54a;
+  /* verdes para texto sobre o azul do rodapé (contraste mínimo 4,5:1) */
+  --green-on-navy-2: #5ccf68;
+  --green-on-navy-3: #45bd55;
   --green-light: #a0f14f;
   --U: calc(min(100vw, 1366px) / 1366);
 }
@@ -22,7 +25,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
+picture { display: contents; }
+
+/* Acessibilidade: anel de foco para quem navega por teclado; texto só para leitores de tela */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ---- Palco: coluna de 1366 design-px que escala ---- */
 .sec { position: relative; width: 100%; overflow: hidden; }

@@ -74,7 +74,14 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
 1. `data/modalidades.js`: copie uma linha existente e mude `id` (sem espaços/acentos, ex.: `"minha-modalidade"`) e `nome`.
    A posição é automática (a ordem da lista preenche a grade). Se a última linha ficar cheia, ajuste `grade.linhas` em `data/config.js`
    (ex.: `[4, 4, 4, 4]` ou `[4, 4, 4, 3, 1]`); `passoX`/`passoY` mudam os espaçamentos.
-2. `assets/icons/home/<id>.png` (ícone da grade) e `assets/icons/detail/<id>.png` (ícone na página).
+2. Ícones, em **PNG** (obrigatório) e, de preferência, **WebP** (mais leve; se faltar, o site usa o PNG sozinho):
+   - `assets/icons/home/<id>.png` (600 px) + `<id>.webp` (600 px) + `<id>-300.webp` (300 px, usado no celular);
+   - `assets/icons/detail/<id>.png` (750 px) + `<id>.webp` (750 px) + `<id>-450.webp` (450 px).
+   Para gerar os WebP a partir do PNG (precisa do ffmpeg):
+   ```powershell
+   ffmpeg -i <id>.png -c:v libwebp -quality 82 <id>.webp
+   ffmpeg -i <id>.png -vf scale=300:300 -c:v libwebp -quality 82 <id>-300.webp   # detail: scale=450:450 e <id>-450.webp
+   ```
 3. `data/conteudo.js`: crie a chave `"minha-modalidade"` com `antiga` e `nova` (`alinhar` é opcional).
 4. Abra `#/minha-modalidade` para testar.
 
@@ -129,6 +136,12 @@ Abra `http://localhost:8765` (ou o endereço do seu servidor) e confira:
 ---
 
 ## 6. Enviar e publicar
+
+> **Antes de publicar, troque a versão dos arquivos.** No `index.html`, os CSS e JS terminam em `?v=...`. Mudar esse número faz o
+> celular baixar a versão nova (sem isso, quem já visitou pode ver a antiga em cache). Um comando que troca em todos de uma vez:
+> ```powershell
+> node -e "const f='index.html',fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\?v=\w+/g,'?v='+Date.now().toString(36)))"
+> ```
 
 O site é publicado pelo **GitHub Pages** a partir da branch `main`. Cada push em `main` republica em 1–2 minutos
 (https://kerber99.github.io/vistoriapro-modalidades/).

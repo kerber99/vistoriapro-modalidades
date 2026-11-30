@@ -9,6 +9,16 @@
 (function (VP) {
   'use strict';
 
+  let primeiraCarga = true;
+
+  // Ao trocar de página, leva o foco ao título (leitores de tela anunciam a nova página; o teclado recomeça do topo).
+  function focarTitulo() {
+    const h = VP.app.querySelector('h1');
+    if (!h) return;
+    h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
+  }
+
   function rota() {
     VP.features.popup.fechar(false, true);
     const id = location.hash.replace(/^#\/?/, '');
@@ -21,6 +31,8 @@
     }
     m ? VP.views.detail(m) : VP.views.home();
     window.scrollTo(0, 0);
+    if (!primeiraCarga) focarTitulo();
+    primeiraCarga = false;
   }
 
   VP.router = {
