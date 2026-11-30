@@ -11,9 +11,9 @@
 .foot h2 { font-weight: 300; text-align: center; letter-spacing: -0.032em; line-height: 1.02; font-size: calc(80.13 * var(--u)); }
 /* Efeito de degradê no texto, igual ao do Canva. As medidas estão em "em" (proporcionais ao tamanho da fonte),
    a partir do canto superior esquerdo de cada palavra (por isso cada uma é um bloco que se ajusta ao texto). */
-.foot h2 span { display: block; width: max-content; margin: 0 auto; }
+.foot h2 > span { display: block; width: max-content; margin: 0 auto; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .foot h2 span {
+  .foot h2 > span {
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -31,4 +31,19 @@
 .foot .col-h { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: calc(16.68 * var(--u)); line-height: 1.5; }
 .foot .col-t { font-size: calc(16.68 * var(--u)); line-height: 1.5; font-weight: 400; }
 .foot .col-t a { text-decoration: underline; letter-spacing: .04em; }
-.foot .selo { display: block; }
+/* Pílula "Compuletra" em duas camadas empilhadas: a barra verde e o logo branco (que sobe na animação) */
+.foot .selo { display: grid; }
+.foot .selo img { grid-area: 1 / 1; width: 100%; height: auto; }
+
+/* ---- Animação de entrada do rodapé (igual ao Canva) ----
+   Sequência: o logo sobe para dentro da pílula → "Uma solução" é digitado → "Compuletra" é digitado.
+   js/features/footer-typing.js liga as classes: .typing (estado inicial, escondido) e .go (começou).
+   As letras aparecem com a classe .on. Roda mesmo com "reduzir movimento" (é só texto, sem deslocamento). */
+.foot.typing .ch { visibility: hidden; }
+.foot.typing .ch.on { visibility: visible; }
+.foot.typing .selo-logo { opacity: 0; transform: translateY(90%); }
+.foot.typing.go .selo-logo { animation: logo-sobe .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes logo-sobe {
+  from { opacity: 0; transform: translateY(90%); }
+  to   { opacity: 1; transform: none; }
+}

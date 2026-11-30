@@ -5,6 +5,9 @@
 (function (VP) {
   'use strict';
 
+  // Cada letra vira um <span class="ch"> para a animação de digitação (js/features/footer-typing.js).
+  const letras = t => [...t].map(c => c === ' ' ? ' ' : `<span class="ch">${c}</span>`).join('');
+
   // off = deslocamento vertical do rodapé no design; h = altura do palco do rodapé.
   VP.views = VP.views || {};
   VP.views.footer = function (off, h) {
@@ -13,8 +16,13 @@
     return `
     <footer class="sec foot-sec foot">
       <div class="stage" style="--h:${h}">
-        <img class="a selo" ${P(566, 36, 234)} src="${asset('pill-compuletra.png')}" alt="Compuletra">
-        <h2 class="a" ${P(381.95, 109.55, 602.1)}><span class="uma">Uma solução</span><span class="comp">Compuletra</span></h2>
+        <div class="a selo" ${P(566, 36, 234)} role="img" aria-label="Compuletra">
+          <img class="selo-barra" src="${asset('pill-compuletra-barra.png')}" alt="">
+          <img class="selo-logo" src="${asset('pill-compuletra-logo.png')}" alt="">
+        </div>
+        <h2 class="a" ${P(381.95, 109.55, 602.1)} aria-label="Uma solução Compuletra">
+          <span class="uma" aria-hidden="true">${letras('Uma solução')}</span><span class="comp" aria-hidden="true">${letras('Compuletra')}</span>
+        </h2>
         <img class="a flogo" ${P(568.36, 296.34, 229.29)} src="${asset('logo-white.png')}" alt="VistoriaPro">
 
         <div class="a col-h" ${P(101.46, 402.54, 331.7, ';color:var(--green-light)')}>Endereço</div>

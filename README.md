@@ -35,7 +35,7 @@ data/                 ← o que o time de conteúdo/produto edita
 js/
   utils.js            esc(), pos(), md(), asset(), SETA
   views/              Telas: footer.js, home.js, detail.js (cada uma devolve HTML)
-  features/           Comportamentos: panels.js (expandir/recolher), video.js, popup.js
+  features/           Comportamentos: panels.js (expandir/recolher), video.js, popup.js, footer-typing.js (animação do rodapé)
   router.js           Roteador por hash (#/, #/<id>)
   main.js             Ponto de entrada: VP.init()
   dev-local.js        Só desenvolvimento local (redirecionamento file:// → localhost). Remover na integração
@@ -51,7 +51,7 @@ Todo o JavaScript vive no objeto global **`window.VP`** (sem `import`/`export`, 
 | `VP.modalidades`, `VP.rotulosHome` | Lista da home (`data/modalidades.js`) |
 | `VP.conteudo` | Textos por modalidade (`data/conteudo.js`) |
 | `VP.views.home / detail(m) / footer` | Funções que desenham as telas |
-| `VP.features.panels / video / popup` | Comportamentos |
+| `VP.features.panels / video / popup / footerTyping` | Comportamentos |
 | `VP.router` | Roteador |
 | `VP.init(opcoes)` | Monta a página |
 

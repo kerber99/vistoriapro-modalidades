@@ -35,5 +35,6 @@
       </section>
       ${VP.views.footer(57.8, 676.8)}`;
     document.title = 'O que mudou em cada modalidade? | VistoriaPro';
+    VP.features.footerTyping.start();           // animação de entrada do rodapé
   };
 })(window.VP = window.VP || {});

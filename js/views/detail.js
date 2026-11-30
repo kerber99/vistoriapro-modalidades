@@ -83,5 +83,6 @@
       </section>
       ${VP.views.footer(69, 639)}`;
     document.title = `${m.nome} | VistoriaPro`;
+    VP.features.footerTyping.start();           // animação de entrada do rodapé
   };
 })(window.VP = window.VP || {});

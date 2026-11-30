@@ -44,6 +44,7 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
 | Mudar as **cores** | `css/base.css` | Variáveis em `:root` (`--navy`, `--blue`, `--green-*`…) |
 | Mudar cor dos botões **Antiga (vermelho)** / **Nova (verde)** | `css/detail.css` | `.panel.antiga .pill` / `.panel.nova .pill` |
 | Fazer os painéis já **abrirem expandidos** | `js/views/detail.js` | `ABRIR_EXPANDIDOS = true` |
+| Mudar a **animação do rodapé** (logo sobe + digitação) | `js/features/footer-typing.js` | Tempos no objeto `TEMPOS` (ms por letra, pausas). Estilo em `css/footer.css` |
 | Mudar **animações** (hover, entrada, pop-up) | `css/home.css`, `css/detail.css`, `css/popup.css` | Procure por `transition` e `@keyframes` |
 | Mudar o visual no **celular** | `css/responsive.css` | Bloco `@media (max-width: 760px)` |
 | Trocar **logo/imagens** | `assets/` | Substitua o arquivo mantendo o mesmo nome |
