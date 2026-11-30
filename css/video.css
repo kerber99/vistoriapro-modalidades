@@ -1,0 +1,32 @@
+/* VÍDEO — capa do YouTube (facade), player, cartão de aviso e o <video> local. */
+
+.video { background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-facade {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden;
+}
+.yt-facade img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, filter .3s ease; }
+.yt-facade:hover img, .yt-facade:focus-visible img { transform: scale(1.03); filter: brightness(.85); }
+.yt-facade:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.yt-play {
+  position: absolute; left: 50%; top: 50%; width: calc(96 * var(--u)); height: calc(68 * var(--u)); margin: calc(-34 * var(--u)) 0 0 calc(-48 * var(--u));
+  background: #f00; border-radius: calc(20 * var(--u)); box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .2s ease;
+}
+.yt-play::after {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%);
+  border-left: calc(26 * var(--u)) solid #fff; border-top: calc(15 * var(--u)) solid transparent; border-bottom: calc(15 * var(--u)) solid transparent;
+}
+.yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { transform: scale(1.12); background: #e00; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.yt-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(26 * var(--u));
+  padding: 0 8%; text-align: center; color: #fff; background: radial-gradient(120% 140% at 70% 10%, #1c6fc2, #072a5c);
+}
+.yt-fallback p { margin: 0; max-width: 90%; font-size: calc(30 * var(--u)); line-height: 1.45; }
+.yt-btn {
+  display: inline-block; padding: calc(16 * var(--u)) calc(38 * var(--u)); border-radius: 999px; background: #fff; color: var(--navy);
+  font-weight: 700; font-size: calc(28 * var(--u)); text-decoration: none; transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease;
+}
+.yt-btn:hover, .yt-btn:focus-visible { transform: translateY(calc(-3 * var(--u))) scale(1.04); box-shadow: 0 calc(10 * var(--u)) calc(22 * var(--u)) rgba(0, 0, 0, .35); outline: 0; }
+.yt-note { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; color: #fff; font-size: 13px; background: rgba(0, 0, 0, .65); text-align: center; }

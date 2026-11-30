@@ -1,0 +1,141 @@
+# VistoriaPro — "O que mudou em cada modalidade?"
+
+Landing page das vistorias de São Paulo (nova regulamentação do Detran-SP): uma home com a grade de modalidades e uma
+página por modalidade, com os painéis recolhíveis **Modalidade Antiga** × **Nova modalidade**, vídeo e rodapé.
+
+Site publicado: https://kerber99.github.io/vistoriapro-modalidades/
+Design de origem (Canva): `DAHaoUFlB2s` (página de 1366 px de largura).
+
+**Sem build, sem framework, sem dependências de npm.** HTML + CSS + JavaScript puro. Funciona em qualquer hospedagem
+estática (ou dentro de um app), e também abrindo o `index.html` direto do disco.
+
+---
+
+## Estrutura
+
+```
+index.html            Casca da página: carrega os estilos, os dados e os scripts (nessa ordem)
+assets/               Imagens: logo-color/white, pill-compuletra, icons/home/<id>.png, icons/detail/<id>.png
+css/
+  base.css            Cores (variáveis), reset e o "palco" que escala o design (unidade --u)
+  home.css            Topo azul e grade de ícones (hover + animação de entrada)
+  detail.css          Página de modalidade: painéis recolhíveis, faixa "Como se realiza…", botões
+  video.css           Capa do YouTube, player, cartão de aviso
+  footer.css          Rodapé
+  popup.css           Pop-up de aviso e animações
+  responsive.css      Celular (<= 760px) e "reduzir movimento". Sempre por último
+data/                 ← o que o time de conteúdo/produto edita
+  config.js           Configuração (contêiner, pasta de assets, vídeo, mensagem do pop-up)
+  modalidades.js      Lista das modalidades da home (id, nome, posição do ícone)
+  conteudo.js         Textos de cada modalidade (antiga / nova), alinhamento e botões
+js/
+  utils.js            esc(), pos(), md(), asset(), SETA
+  views/              Telas: footer.js, home.js, detail.js (cada uma devolve HTML)
+  features/           Comportamentos: panels.js (expandir/recolher), video.js, popup.js
+  router.js           Roteador por hash (#/, #/<id>)
+  main.js             Ponto de entrada: VP.init()
+  dev-local.js        Só desenvolvimento local (redirecionamento file:// → localhost). Remover na integração
+abrir-site.bat        Abre o site local (porta 8765) via servidor.ps1 — necessário para o YouTube tocar fora de http
+servidor.ps1          Servidor estático mínimo para uso local no Windows
+```
+
+Todo o JavaScript vive no objeto global **`window.VP`** (sem `import`/`export`, para continuar funcionando em `file://`):
+
+| Objeto | O que é |
+| --- | --- |
+| `VP.config` | Configuração (`data/config.js`) |
+| `VP.modalidades`, `VP.rotulosHome` | Lista da home (`data/modalidades.js`) |
+| `VP.conteudo` | Textos por modalidade (`data/conteudo.js`) |
+| `VP.views.home / detail(m) / footer` | Funções que desenham as telas |
+| `VP.features.panels / video / popup` | Comportamentos |
+| `VP.router` | Roteador |
+| `VP.init(opcoes)` | Monta a página |
+
+---
+
+## Rodar localmente
+
+- **Windows:** dê dois cliques em `abrir-site.bat` (abre `http://localhost:8765`). O vídeo do YouTube **só toca em http/https**;
+  abrindo o `index.html` direto do disco, aparece a capa com um link para o YouTube.
+- **Qualquer sistema:** `npx serve .` ou `python -m http.server 8000` dentro da pasta.
+
+---
+
+## Tarefas comuns
+
+### Mudar um texto
+Edite `data/conteudo.js`. Formato: `**negrito**`, linha em branco = novo parágrafo, quebra simples = `<br>`.
+`alinhar: ['j','s']` define o alinhamento dos dois painéis (`j` = justificado, `s` = esquerda).
+Treinamento usa `texto` + `botoes: [{ texto, href }]` (botões verdes).
+
+### Adicionar uma modalidade
+1. Linha nova em `data/modalidades.js` (`id`, `nome`, posição do ícone `ix/iy/is` e do rótulo `lx/ly/lw`).
+2. Ícones `assets/icons/home/<id>.png` e `assets/icons/detail/<id>.png`.
+3. Texto em `data/conteudo.js` com a mesma chave `<id>`.
+
+### Modalidade que só mostra aviso (pop-up)
+Use `popup: true` na modalidade (como *Cidade sem ECV* e *Autorizado Detran*). A mensagem está em `VP.config.popupMensagem`.
+
+### Trocar o vídeo
+`videoId` em `data/config.js` (o Canva usa o mesmo vídeo em todas as páginas). Para um vídeo por modalidade,
+adicione `videoId` em `data/conteudo.js` e leia em `js/views/detail.js` (`videoHtml`).
+
+### Telefones, endereço, e-mail
+`js/views/footer.js`.
+
+---
+
+## Como funciona o layout (importante antes de mexer no CSS)
+
+O design foi feito em uma página de **1366 px**. Em telas largas, tudo **escala proporcionalmente**:
+
+- `.stage` é um contêiner (`container-type: inline-size`) com `aspect-ratio: 1366 / var(--h)`.
+- Dentro dele, `--u = 100cqw / 1366` equivale a "1 px do design".
+- Elementos `.a` são posicionados de forma absoluta pelas variáveis `--x`, `--y`, `--w` (ver `VP.pos(x, y, w)`),
+  que usam as medidas do Canva. Textos usam `.t` com `--fs` (tamanho da fonte em unidades do design).
+- Os painéis das modalidades usam `.flow` (fluxo normal, altura automática), porque o texto tem tamanho variável.
+
+No **celular (≤ 760 px)** (`css/responsive.css`): a home continua em escala (como a prévia de celular do Canva);
+páginas de modalidade e rodapé viram uma **coluna** legível (as unidades passam a ser `1px`).
+
+Expandir/recolher os painéis é só CSS (`grid-template-rows: 0fr → 1fr` em `.pbox`) — o JS só alterna a classe `open`.
+
+---
+
+## Integrar ao aplicativo da VistoriaPro
+
+### Opção 1 — Incluir como está (mais simples)
+Copie `css/`, `data/`, `js/` e `assets/` para o projeto e, na tela do app, coloque o contêiner e os mesmos `<link>`/`<script>`
+do `index.html` (menos `js/dev-local.js`). Se os arquivos ficarem em outra pasta/URL:
+
+```html
+<script>window.VP = { autoInit: false };</script>   <!-- antes dos scripts, para iniciar manualmente -->
+<!-- ... mesmos <script> do index.html ... -->
+<script>
+  VP.init({ appSelector: '#vistoriapro', assetsPath: '/static/vistoriapro/assets/' });
+</script>
+```
+
+### Opção 2 — Dentro de um framework (React, Angular, Vue…)
+- Use as funções de tela como renderizadores de HTML: `VP.views.home()` e `VP.views.detail(modalidade)` escrevem em `VP.app`.
+- Se o app já tem roteador, **não use `js/router.js`**: chame `VP.views.detail(m)` ao entrar na rota da modalidade e
+  `VP.features.popup.abrir()` para os avisos. Os links internos usam hash (`#/<id>`, `#/`): ajuste `href` em
+  `home.js`, `detail.js` (botão Voltar e logo) se a rota do app for diferente.
+- Alternativa mais isolada: exibir em um `<iframe src=".../index.html">`.
+
+### Cuidados
+- **Conflito de CSS:** os estilos são globais (`body`, `*`, `a`, `img`, classes curtas como `.a`, `.t`, `.pill`, `.back`).
+  Em um app com CSS próprio, prefixe tudo com um escopo (ex.: `.vp { … }`) ou use iframe / Shadow DOM.
+- **Fonte:** Montserrat via Google Fonts (`<link>` no `index.html`). Hospede localmente se o app não puder chamar o Google.
+- **Vídeo:** usa a IFrame API do YouTube (`https://www.youtube.com/iframe_api`) e a capa vem de `i.ytimg.com`. Ajuste a CSP se houver.
+- **Conteúdo dinâmico:** `VP.conteudo` pode ser preenchido por uma API antes do `VP.init()` (mesmo formato do `data/conteudo.js`).
+- **Acessibilidade já tratada:** botões reais com `aria-expanded`, pop-up com foco preso e `Esc`, `prefers-reduced-motion`
+  (as animações grandes são trocadas por fades curtos).
+- **Links externos:** botões do Treinamento (`data/conteudo.js`) apontam para `loja.vistoriapro.com.br/download/` e para o
+  passo a passo no Canva.
+
+---
+
+## Publicação
+
+GitHub Pages a partir da branch `main` (pasta raiz). Cada `git push` republica em ~1–2 min.

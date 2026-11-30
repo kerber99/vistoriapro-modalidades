@@ -2,9 +2,12 @@
   Textos das páginas de cada modalidade (copiados do Canva).
   Formato: **negrito**; linha em branco = novo parágrafo; quebra de linha simples = <br>.
   "antiga" e "nova" preenchem os dois painéis (rosa e verde); "alinhar": j = justificado, s = à esquerda.
-  Para editar o conteúdo, basta trocar o texto aqui, sem mexer no index.html.
+  Para editar o conteúdo, basta trocar o texto aqui, sem mexer no código (js/).
+  Páginas com "botoes" (ex.: treinamento) mostram botões verdes: { texto, href }.
+  Em um app real, este objeto pode vir de uma API: basta preencher window.VP.conteudo antes de iniciar (VP.init).
 */
-window.CONTEUDO = {
+window.VP = window.VP || {};
+window.VP.conteudo = {
   "transferencia-fixa": {
     "antiga": "**Modalidade:** Transferência Fixa\n\n**Local que era feito:** ECV (Empresa Credenciada de Vistoria)\n\n**Procedimento**: Verificação da identificação do veículo, documentação, equipamentos obrigatórios e características originais.",
     "nova": "**Tipo: **Segurança Veicular\n\n**Modalidade:** Transferência de propriedade ou de domicílio intermunicipal ou interestadual\n\n**Local que é feito: **ECV (Empresa Credenciada de Vistoria)\n\n**Valor: **Conforme tabela vigente do Detran-SP. (Antecipado, diretamente pelo portal do Detran-SP, via PIX. Após a confirmação, é gerado um código de autorização (token), que deverá ser apresentado à ECV.)\n\n**Procedimento: **Verificação da identificação do veículo, conferência documental, autenticação da identidade do responsável, inspeção dos itens obrigatórios de segurança e das condições gerais do veículo. Também são exigidos dois vídeos distintos com registro em 360° (externo e interno), conforme os critérios técnicos da portaria.",

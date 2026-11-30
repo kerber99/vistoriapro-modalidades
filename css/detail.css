@@ -1,0 +1,104 @@
+/* PÁGINA DE MODALIDADE — painéis recolhíveis (antiga/nova), faixa "Como se realiza…", botões. */
+
+@keyframes fade { from { opacity: 0; transform: translateY(calc(14 * var(--u))); } to { opacity: 1; transform: none; } }
+.detail-sec .stage > * { animation: fade .5s ease both; }
+
+/* ---- Detalhe ---- */
+.detail-sec { background: var(--cream); }
+
+/* ---- Painéis recolhíveis: "Modalidade Antiga" (rosa) e "Nova modalidade" (verde) ---- */
+.flow { position: relative; width: 100%; max-width: 1366px; margin: 0 auto; container-type: inline-size; }
+.flow > *, .flow > * * { --u: calc(100cqw / 1366); }
+.hdr { position: relative; height: calc(172.7 * var(--u)); }
+.panels { padding-top: calc(114.4 * var(--u)); padding-bottom: calc(120 * var(--u)); }
+.panel { width: calc(1092.8 * var(--u)); margin: 0 auto; animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; }
+.panel + .panel { margin-top: calc(50 * var(--u)); animation-delay: .15s; }
+
+/* botão colorido (clique para expandir / recolher) */
+.pill {
+  position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;
+  width: calc(788.5 * var(--u)); height: calc(107.3 * var(--u)); margin: 0 auto; padding: 0;
+  border: 0; border-radius: calc(53.65 * var(--u)); color: #fff; cursor: pointer; font-family: inherit;
+  box-shadow: 0 calc(10 * var(--u)) calc(22 * var(--u)) rgba(0, 58, 97, .18);
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), filter .25s ease, box-shadow .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.panel.antiga .pill { background: #f71111; }
+.panel.nova .pill { background: linear-gradient(90deg, #00874a 0%, #38b54a 50%, #a0f14f 100%); }
+.pill:hover, .pill:focus-visible {
+  transform: translateY(calc(-3 * var(--u))) scale(1.015); filter: brightness(1.07);
+  box-shadow: 0 calc(12 * var(--u)) calc(24 * var(--u)) rgba(0, 58, 97, .28);
+}
+.pill:active { transform: scale(.985); transition-duration: .1s; }
+.pill:focus-visible { outline: 3px solid var(--blue); outline-offset: calc(4 * var(--u)); }
+.pill .ttl { font: 700 calc(37.1 * var(--u)) / 1.2 'Montserrat', system-ui, sans-serif; letter-spacing: 0; }
+.pill .arrow {
+  position: absolute; right: calc(23.9 * var(--u)); top: calc(26 * var(--u)); width: calc(55.5 * var(--u)); height: calc(55.5 * var(--u));
+  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1);
+}
+.panel:not(.open) .pill:hover .arrow { transform: translateY(calc(5 * var(--u))); }
+.panel.open .pill .arrow { transform: rotate(180deg); }
+
+/* painel colorido que expande por baixo do botão (a altura anima de 0 até o tamanho do texto) */
+.pbox {
+  display: grid; grid-template-rows: 0fr; margin-top: 0; border-radius: calc(100 * var(--u));
+  transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1), margin-top .6s cubic-bezier(.4, 0, .2, 1);
+}
+.panel.antiga .pbox { background: #ffd3d3; }
+.panel.nova .pbox { background: #d5ffdb; }
+.panel.open .pbox { grid-template-rows: 1fr; margin-top: calc(-53.65 * var(--u)); }
+.pbox-in { min-height: 0; overflow: hidden; border-radius: inherit; }
+.pcontent {
+  display: grid; grid-template-columns: calc(338 * var(--u)) 1fr; align-items: start;
+  padding: calc(88.5 * var(--u)) calc(30.3 * var(--u)) calc(60 * var(--u)) 0;
+  opacity: 0; transform: translateY(calc(-14 * var(--u))); visibility: hidden;
+  transition: opacity .2s ease, transform .2s ease, visibility 0s .6s;
+}
+.panel.open .pcontent {
+  opacity: 1; transform: none; visibility: visible;
+  transition: opacity .5s ease .22s, transform .55s cubic-bezier(.2, .8, .2, 1) .22s, visibility 0s;
+}
+
+.pic img { display: block; width: calc(240 * var(--u)); height: auto; margin-left: calc(63.1 * var(--u)); }
+.pic .nm { width: calc(300 * var(--u)); margin-left: calc(33.1 * var(--u)); text-align: center; color: var(--navy); font-size: calc(34.7 * var(--u)); line-height: 1.4; letter-spacing: -0.06px; }
+.ptxt { font-size: calc(29.1 * var(--u)); line-height: 1.5; color: var(--navy); }
+.ptxt p { margin: 0 0 calc(43.65 * var(--u)); }
+.ptxt p:last-child { margin-bottom: 0; }
+.ptxt.j { text-align: justify; }
+.ptxt b { font-weight: 700; }
+.stage > .ptxt.a { margin: 0; }
+.detail-name { text-align: center; color: var(--navy); font-weight: 400; }
+.cta { background: var(--navy); border-radius: calc(101 * var(--u)); }
+.cta .c1 { color: #fff; font-weight: 700; text-align: center; letter-spacing: 0; line-height: 1.5; }
+.cta .c2 { color: var(--blue); font-weight: 700; text-align: center; letter-spacing: 0; line-height: 1.5; }
+.watch { text-align: center; color: var(--navy); font-weight: 400; white-space: nowrap; }
+
+.back {
+  background: var(--navy); border-radius: calc(101 * var(--u));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; text-decoration: underline;
+  font-size: calc(33 * var(--u)); text-underline-offset: .1em;
+  height: calc(94 * var(--u));
+}
+.back { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .25s ease, box-shadow .3s ease; }
+.back:hover, .back:focus-visible {
+  background: #004a7c; transform: translateY(calc(-4 * var(--u))) scale(1.04);
+  box-shadow: 0 calc(14 * var(--u)) calc(24 * var(--u)) rgba(0, 58, 97, .3);
+}
+.back:active { transform: scale(.97); transition-duration: .1s; }
+/* Botões verdes (página Treinamento) */
+.btn-verde {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(90deg, #00874a 0%, #38b54a 50%, #a0f14f 100%);
+  border-radius: calc(101 * var(--u)); padding: 0 calc(24 * var(--u));
+  color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .12em;
+  font-size: calc(34 * var(--u)); line-height: 1.25;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease, filter .25s ease;
+}
+.btn-verde:hover, .btn-verde:focus-visible {
+  transform: translateY(calc(-4 * var(--u))) scale(1.03); filter: brightness(1.06);
+  box-shadow: 0 calc(14 * var(--u)) calc(24 * var(--u)) rgba(0, 135, 74, .35); outline: 0;
+}
+.btn-verde:active { transform: scale(.98); transition-duration: .1s; }
+.logo-link { display: block; transition: transform .3s ease, opacity .3s ease; }
+.logo-link:hover { transform: scale(1.03); opacity: .9; }

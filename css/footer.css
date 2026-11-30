@@ -1,0 +1,21 @@
+/* RODAPÉ — igual em todas as páginas. */
+
+.foot a { transition: color .2s ease; }
+.foot .col-t a:hover { color: var(--green-light); }
+
+/* ---- Rodapé ---- */
+.foot-sec {
+  background: var(--navy); color: #fff;
+  border-radius: min(90px, 6.59vw) min(90px, 6.59vw) 0 0;
+}
+.foot h2 { font-weight: 300; text-align: center; letter-spacing: -0.032em; line-height: 1.02; font-size: calc(80.13 * var(--u)); }
+.foot h2 span {
+  display: block; color: var(--green-dark);
+  background: linear-gradient(90deg, #00874a 0%, #38b54a 50%, #a0f14f 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.foot .col-h { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: calc(16.68 * var(--u)); line-height: 1.5; }
+.foot .col-t { font-size: calc(16.68 * var(--u)); line-height: 1.5; font-weight: 400; }
+.foot .col-t a { text-decoration: underline; letter-spacing: .04em; }
+.foot .selo { display: block; }

@@ -1,0 +1,80 @@
+/* POP-UP de aviso ("Cidade sem ECV" / "Autorizado Detran") e suas animações. */
+
+/* ---- Pop-up de aviso ---- */
+.popup-overlay {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px;
+  background: rgba(2, 16, 40, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  animation: pop-bg .3s ease both; cursor: pointer;
+}
+.popup {
+  --w: min(430px, 86vw);
+  position: relative; width: var(--w); container-type: inline-size;
+  aspect-ratio: 1240 / 690; background: #fff; border-radius: calc(var(--w) * .065); overflow: hidden;
+  box-shadow: 0 calc(var(--w) * .06) calc(var(--w) * .1) calc(var(--w) * -.03) rgba(0, 0, 0, .55),
+              0 calc(var(--w) * .012) calc(var(--w) * .035) rgba(0, 0, 0, .25);
+  animation: pop-in .6s cubic-bezier(.34, 1.45, .64, 1) both;
+  display: flex; flex-direction: column; text-align: center;
+}
+.popup-head {
+  position: relative; overflow: hidden;
+  flex: 0 0 39.6%; border-radius: 0 0 6.5cqw 6.5cqw;
+  background: linear-gradient(135deg, #0b3a86 0%, #04204f 55%, #031a42 100%);
+  display: grid; place-items: center;
+}
+/* brilho que passa uma vez pelo cabeçalho */
+.popup-head::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .22), transparent);
+  transform: skewX(-18deg); animation: pop-shine 1s ease .45s both; pointer-events: none;
+}
+/* anel que pulsa atrás do ícone */
+.popup-ring {
+  position: absolute; left: 50%; top: 50%; width: 22cqw; height: 22cqw; margin: -11cqw 0 0 -11cqw;
+  border-radius: 50%; border: .6cqw solid rgba(255, 255, 255, .55);
+  animation: pop-ring 1.5s ease-out .3s 2 both;
+}
+.popup-ico { position: relative; width: 18.7%; height: auto; margin-top: -1cqw; transform-origin: 50% 70%;
+  animation: pop-icon .6s cubic-bezier(.34, 1.8, .64, 1) .18s both, pop-wiggle .7s ease-in-out .85s both; }
+.popup-dot { animation: pop-dot .5s ease .8s both; transform-origin: 50px 72px; }
+.popup-text {
+  flex: 1; display: grid; place-items: center; padding: 0 4%; margin: 0;
+  color: #04204f; font-weight: 700; font-size: 7.5cqw; line-height: 1.12; letter-spacing: -0.035em;
+  animation: pop-up .5s cubic-bezier(.2, .8, .2, 1) .32s both;
+}
+.popup-close {
+  position: absolute; top: 2.4cqw; right: 2.8cqw; width: 8.4cqw; height: 8.4cqw; border: 0; border-radius: 50%; z-index: 2;
+  background: rgba(255, 255, 255, .14); color: #fff; font: 400 5.6cqw/1 'Montserrat', sans-serif; cursor: pointer;
+  transition: background .25s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.popup-close:hover, .popup-close:focus-visible { background: rgba(255, 255, 255, .3); transform: rotate(90deg) scale(1.1); outline: 0; }
+
+/* saída */
+.popup-overlay.closing { animation: pop-bg-out .22s ease both; pointer-events: none; }
+.popup-overlay.closing .popup { animation: pop-out .22s ease-in both; }
+
+@keyframes pop-bg { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-bg-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pop-in { 0% { opacity: 0; transform: translateY(40px) scale(.75); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes pop-out { to { opacity: 0; transform: translateY(14px) scale(.9); } }
+@keyframes pop-icon { from { opacity: 0; transform: scale(.3) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes pop-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(2deg); } }
+@keyframes pop-dot { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.7); } }
+@keyframes pop-ring { 0% { opacity: .7; transform: scale(.55); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes pop-shine { from { left: -40%; } to { left: 130%; } }
+@keyframes pop-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* "Reduzir movimento": mantém entrada suave (zoom + fade), sem deslocamento, mola ou balanço */
+@media (prefers-reduced-motion: reduce) {
+  .popup { animation: pop-in-rm .4s ease both; }
+  .popup-ico { animation: pop-icon-rm .4s ease .15s both; }
+  .popup-dot { animation: none; }
+  .popup-ring { animation: pop-ring-rm 1.2s ease-out .3s 1 both; }
+  @keyframes pop-ring-rm { 0% { opacity: .6; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.8); } }
+  .popup-text { animation: pop-bg .5s ease .25s both; }
+  .popup-head::after { animation: pop-shine 1.4s ease .4s both; }
+  .popup-close:hover, .popup-close:focus-visible { transform: scale(1.1); }
+  .popup-overlay.closing .popup { animation: pop-out-rm .2s ease both; }
+  @keyframes pop-in-rm { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+  @keyframes pop-icon-rm { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+  @keyframes pop-out-rm { to { opacity: 0; transform: scale(.94); } }
+}

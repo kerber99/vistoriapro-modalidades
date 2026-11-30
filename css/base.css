@@ -1,0 +1,41 @@
+/* BASE — variáveis de cor, reset e o "palco" que escala o design de 1366 px (unidade --u). */
+
+/*
+  Layout recriado a partir do design do Canva (página de 1366 px de largura).
+  Em telas largas tudo escala proporcionalmente (unidade --u = 1px do design).
+  Em telas estreitas (<= 760px) o conteúdo passa a fluir em coluna.
+*/
+:root {
+  --navy: #003a61;
+  --cream: #fffcf7;
+  --blue: #06a6f0;
+  --green-dark: #00874a;
+  --green-mid: #38b54a;
+  --green-light: #a0f14f;
+  --U: calc(min(100vw, 1366px) / 1366);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ---- Palco: coluna de 1366 design-px que escala ---- */
+.sec { position: relative; width: 100%; overflow: hidden; }
+.stage {
+  position: relative; width: 100%; max-width: 1366px; margin: 0 auto;
+  container-type: inline-size;
+  aspect-ratio: 1366 / var(--h);
+}
+.stage > *, .stage > * * { --u: calc(100cqw / 1366); }
+.a {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+.t { font-size: calc(var(--fs) * var(--u)); line-height: var(--lh, 1.4); letter-spacing: -0.06px; }
