@@ -41,6 +41,8 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
 | Mudar **telefones, endereço, e-mail** | `js/views/footer.js` | Edite o HTML do rodapé |
 | Mudar os **botões verdes** do Treinamento | `data/conteudo.js` | `botoes` da modalidade `treinamento`. `href` pode ser link completo ou um arquivo de `assets/` |
 | Trocar o **PDF do passo a passo** do aplicativo | `assets/passo-a-passo-aplicativo.pdf` | Substitua o arquivo mantendo o mesmo nome |
+| Mudar a **altura do topo azul** da home | `js/views/home.js` | `--h:483` do primeiro `.stage` e os `y` do título/subtítulo (mova-os junto) |
+| Mudar **espaçamento/colunas da grade** de ícones | `data/config.js` (desktop) e `css/responsive.css` (celular) | `grade` (`passoX`, `passoY`, `topoY`, `linhas`); no celular, `gap` e `repeat(3, 1fr)` |
 | Mudar as **cores** | `css/base.css` | Variáveis em `:root` (`--navy`, `--blue`, `--green-*`…) |
 | Mudar cor dos botões **Antiga (vermelho)** / **Nova (verde)** | `css/detail.css` | `.panel.antiga .pill` / `.panel.nova .pill` |
 | Fazer os painéis já **abrirem expandidos** | `js/views/detail.js` | `ABRIR_EXPANDIDOS = true` |
@@ -69,6 +71,11 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
 4. Salve, `Ctrl+F5`, abra `#/revenda` e clique nos dois botões coloridos para conferir.
 
 > Cuidado com aspas e vírgulas: um erro de sintaxe em `conteudo.js` deixa as páginas sem texto. O console do navegador (F12) mostra a linha do erro.
+
+### 3.1.1 O Canva mudou: como sincronizar
+O Canva (`DAHaoUFlB2s`, página por modalidade) é a fonte dos textos. Para cada página alterada: abra a chave da modalidade em
+`data/conteudo.js`, compare campo a campo (**Tipo, Modalidade, Local, Valor, Procedimento**) e troque só o que mudou, mantendo o padrão
+`**Campo:** texto` separado por linha em branco. Depois siga o checklist (seção 5) e publique (seção 6).
 
 ### 3.2 Adicionar uma nova modalidade
 1. `data/modalidades.js`: copie uma linha existente e mude `id` (sem espaços/acentos, ex.: `"minha-modalidade"`) e `nome`.
@@ -127,7 +134,8 @@ Abra `http://localhost:8765` (ou o endereço do seu servidor) e confira:
 
 - [ ] **Home:** os 15 ícones aparecem; passar o mouse anima; sem imagem quebrada.
 - [ ] **Uma página de modalidade:** os botões **Modalidade Antiga** e **Nova modalidade** abrem e fecham, com animação.
-- [ ] **Treinamento:** os dois botões verdes abrem os links certos.
+- [ ] **Treinamento:** "Passo a Passo" abre o PDF e o outro botão abre a loja (`loja.vistoriapro.com.br/download/`).
+- [ ] **Rodapé:** ao abrir qualquer página, o logo sobe para dentro da pílula e "Uma solução Compuletra" é digitado.
 - [ ] **Cidade sem ECV** e **Autorizado Detran:** abrem o pop-up; fecha com o X, clicando e com `Esc`.
 - [ ] **Vídeo:** clicar na capa toca (em http/https).
 - [ ] **Celular:** `F12` → ícone de celular (largura ~390 px): sem rolagem lateral, textos legíveis.

@@ -19,7 +19,13 @@ estática (ou dentro de um app), e também abrindo o `index.html` direto do disc
 ```
 GUIA-DEV.md           Passo a passo para o desenvolvedor (rodar, alterar, testar, publicar)
 index.html            Casca da página: carrega os estilos, os dados e os scripts (nessa ordem)
-assets/               Imagens: logo-color/white, pill-compuletra, icons/home/<id>.png, icons/detail/<id>.png
+assets/               Imagens e arquivos:
+                        logo-color.png, logo-white.png        logos (topo claro / topo escuro e rodapé)
+                        pill-compuletra-barra.png / -logo.png pílula verde do rodapé, em duas camadas (o logo sobe na animação)
+                        icons/home/<id>.png + .webp + -300.webp      ícones da home (WebP é o usado; PNG é a reserva)
+                        icons/detail/<id>.png + .webp + -450.webp    ícones das páginas de modalidade
+                        passo-a-passo-aplicativo.pdf          PDF aberto pelo botão "Passo a Passo" do Treinamento
+                        og-image.png, favicon-*.png, apple-touch-icon.png   prévia do link (WhatsApp) e ícones da aba/celular
 css/
   base.css            Cores (variáveis), reset e o "palco" que escala o design (unidade --u)
   home.css            Topo azul e grade de ícones (hover + animação de entrada)
@@ -70,11 +76,16 @@ Todo o JavaScript vive no objeto global **`window.VP`** (sem `import`/`export`, 
 ### Mudar um texto
 Edite `data/conteudo.js`. Formato: `**negrito**`, linha em branco = novo parágrafo, quebra simples = `<br>`.
 O texto fica alinhado à esquerda (mais legível); para justificar, use `alinhar: ['j','j']` (painel antigo, painel novo).
-Treinamento usa `texto` + `botoes: [{ texto, href }]` (botões verdes).
+Treinamento usa `texto` + `botoes: [{ texto, href, detalhe }]` (botões verdes; `detalhe` é a linha pequena abaixo, ex.: "PDF · 9 MB").
+
+### Atualizar a partir do Canva
+O Canva (`DAHaoUFlB2s`) é a fonte dos textos. Quando algo mudar lá: compare o texto da página da modalidade com o `antiga` / `nova`
+dela em `data/conteudo.js`, copie só o que mudou, teste (`#/<id>`) e publique (GUIA-DEV, seção 6). Cada página do Canva corresponde
+a uma chave de `data/conteudo.js` (o `id` em `data/modalidades.js`).
 
 ### Adicionar uma modalidade
 1. Linha nova em `data/modalidades.js` (`id`, `nome`). A posição é automática: a grade (ícones por linha, espaçamentos) fica em `VP.config.grade`, em `data/config.js`.
-2. Ícones `assets/icons/home/<id>.png` e `assets/icons/detail/<id>.png`.
+2. Ícones `assets/icons/home/<id>.png` e `assets/icons/detail/<id>.png` (e, de preferência, as versões `.webp`: veja o GUIA-DEV, seção 3.2).
 3. Texto em `data/conteudo.js` com a mesma chave `<id>`.
 
 ### Modalidade que só mostra aviso (pop-up)
@@ -99,8 +110,12 @@ O design foi feito em uma página de **1366 px**. Em telas largas, tudo **escala
   que usam as medidas do Canva. Textos usam `.t` com `--fs` (tamanho da fonte em unidades do design).
 - Os painéis das modalidades usam `.flow` (fluxo normal, altura automática), porque o texto tem tamanho variável.
 
-No **celular (≤ 760 px)** (`css/responsive.css`): a home continua em escala (como a prévia de celular do Canva);
-páginas de modalidade e rodapé viram uma **coluna** legível (as unidades passam a ser `1px`).
+No **celular (≤ 760 px)** (`css/responsive.css`): o topo azul da home continua em escala, a grade de ícones vira
+**3 colunas** (ícones maiores, com espaço entre eles) e as páginas de modalidade e o rodapé viram uma **coluna** legível
+(as unidades passam a ser `1px`).
+
+O **topo azul da home** é um `.stage` de altura `--h:483` (em `js/views/home.js`). Ele foi encurtado (era 575) para que mais
+ícones apareçam sem rolar a página; ao mudar a altura, mova junto o título e o subtítulo (`pos(0, y, 1366)`) para manter o espaçamento.
 
 Expandir/recolher os painéis é só CSS (`grid-template-rows: 0fr → 1fr` em `.pbox`) — o JS só alterna a classe `open`.
 
@@ -135,8 +150,9 @@ do `index.html` (menos `js/dev-local.js`). Se os arquivos ficarem em outra pasta
 - **Conteúdo dinâmico:** `VP.conteudo` pode ser preenchido por uma API antes do `VP.init()` (mesmo formato do `data/conteudo.js`).
 - **Acessibilidade já tratada:** botões reais com `aria-expanded`, pop-up com foco preso e `Esc`, `prefers-reduced-motion`
   (as animações grandes são trocadas por fades curtos).
-- **Links externos:** botões do Treinamento (`data/conteudo.js`) apontam para `loja.vistoriapro.com.br/download/` e para o
-  passo a passo no Canva.
+- **Links externos:** os botões do Treinamento (`data/conteudo.js`) abrem `loja.vistoriapro.com.br/download/` e o PDF
+  `assets/passo-a-passo-aplicativo.pdf` (copie o PDF junto com a pasta `assets/`; o PDF atual tem ~9 MB, o que é pesado no celular: se
+  puder, comprima e atualize o "9 MB" do `detalhe`).
 
 ---
 
@@ -151,3 +167,5 @@ do `index.html` (menos `js/dev-local.js`). Se os arquivos ficarem em outra pasta
 ## Publicação
 
 GitHub Pages a partir da branch `main` (pasta raiz). Cada `git push` republica em ~1–2 min.
+**Antes de cada publicação, troque o `?v=` dos arquivos no `index.html`** (comando pronto no GUIA-DEV, seção 6); sem isso, quem já
+visitou pode continuar vendo a versão antiga em cache.
