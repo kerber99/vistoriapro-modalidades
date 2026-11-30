@@ -73,14 +73,15 @@
         <h1 class="sr-only">${esc(m.nome)}: modalidade antiga e nova</h1>
         ${topo}
         <!-- Parte de baixo: "Como se realiza...", vídeo e botão voltar -->
-        <!-- m.semVideo (data/modalidades.js): sem o vídeo, o botão Voltar sobe e o palco fica mais baixo -->
-        <div class="stage" style="--h:${m.semVideo ? 400 : 1176}">
-          <div class="a cta" style="${pos(128.5, 0, 1113)};height:calc(202 * var(--u))">
+        <!-- m.semVideo (data/modalidades.js): sem vídeo também some a faixa "Como se realiza…" (ela apresenta o vídeo);
+             fica só o botão Voltar, num palco baixo -->
+        <div class="stage" style="--h:${m.semVideo ? 190 : 1176}">
+          ${m.semVideo ? '' : `<div class="a cta" style="${pos(128.5, 0, 1113)};height:calc(202 * var(--u))">
             <div class="a t c1" style="${pos(0, 38.3, 1113)};--fs:48.68;position:absolute">Como se realiza a nova vistoria na</div>
             <div class="a t c2" style="${pos(0, 82.9, 1113)};--fs:69.73;position:absolute">modalidade de segurança?</div>
           </div>
-          ${m.semVideo ? '' : videoHtml(m)}
-          <a class="a back" style="${pos(498.6, m.semVideo ? 262 : 993, 368.8)}" href="#/">Voltar ao Início</a>
+          ${videoHtml(m)}`}
+          <a class="a back" style="${pos(498.6, m.semVideo ? 50 : 993, 368.8)}" href="#/">Voltar ao Início</a>
         </div>
       </section>
       ${VP.views.footer(69, 639)}`;
