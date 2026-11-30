@@ -10,7 +10,7 @@
     tamanho  → (opcional) lado do ícone em unidades do design de 1366 px; padrão 200
     plain    → (opcional) true = rótulo sem sublinhado
     popup    → (opcional) true = em vez de abrir uma página, mostra o pop-up de aviso ("não está mais em vigor")
-    semVideo → (opcional) true = a página não mostra o vídeo do YouTube (hoje: os dois "Pesado"). Para voltar com o vídeo, apague este campo
+    semVideo → (opcional) true = a página não mostra o vídeo do YouTube (hoje: Pesado 10Ton +, Pesado 4,5 a 9,9 Ton e Infração Pesada). Para voltar com o vídeo, apague este campo
 
   Para adicionar uma modalidade: inclua uma linha aqui, os 2 ícones em assets/icons/, o texto em data/conteudo.js
   e, se a última linha da grade ficar cheia, ajuste VP.config.grade.linhas.
@@ -29,7 +29,7 @@ window.VP.modalidades = [
   { id: 'publico', nome: 'Público' },
 
   { id: 'pesado-10ton', nome: 'Pesado (10Ton +)', semVideo: true },
-  { id: 'infracao-pesada', nome: 'Infração Pesada' },
+  { id: 'infracao-pesada', nome: 'Infração Pesada', semVideo: true },
   { id: 'pesado-45-99', nome: 'Pesado (4,5 a 9,9 Ton)', semVideo: true },
   { id: 'autorizado-detran', nome: 'Autorizado Detran', plain: true, popup: true },
 
