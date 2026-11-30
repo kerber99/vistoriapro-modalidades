@@ -71,8 +71,9 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
 > Cuidado com aspas e vírgulas: um erro de sintaxe em `conteudo.js` deixa as páginas sem texto. O console do navegador (F12) mostra a linha do erro.
 
 ### 3.2 Adicionar uma nova modalidade
-1. `data/modalidades.js`: copie uma linha existente e mude `id` (sem espaços/acentos, ex.: `"minha-modalidade"`), `nome` e a posição
-   (`ix`, `iy`, `lx`, `ly`…; unidades do design de 1366 px — pegue uma vizinha como referência).
+1. `data/modalidades.js`: copie uma linha existente e mude `id` (sem espaços/acentos, ex.: `"minha-modalidade"`) e `nome`.
+   A posição é automática (a ordem da lista preenche a grade). Se a última linha ficar cheia, ajuste `grade.linhas` em `data/config.js`
+   (ex.: `[4, 4, 4, 4]` ou `[4, 4, 4, 3, 1]`); `passoX`/`passoY` mudam os espaçamentos.
 2. `assets/icons/home/<id>.png` (ícone da grade) e `assets/icons/detail/<id>.png` (ícone na página).
 3. `data/conteudo.js`: crie a chave `"minha-modalidade"` com `antiga`, `nova` e `alinhar`.
 4. Abra `#/minha-modalidade` para testar.

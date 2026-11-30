@@ -17,6 +17,13 @@ window.VP.config = {
   // Opcional: MP4 local. Se o arquivo existir, toca daqui (funciona até abrindo o HTML direto do disco).
   videoLocal: 'assets/video.mp4',
 
+  // Grade de ícones da home. As posições são calculadas aqui (não há coordenadas por modalidade):
+  //  linhas   → quantos ícones em cada linha, na ordem de data/modalidades.js (linha incompleta fica centralizada)
+  //  centroX  → centro horizontal da grade;  passoX → distância entre os centros de duas colunas
+  //  topoY    → centro vertical da 1ª linha;  passoY → distância entre os centros de duas linhas
+  //  (unidades do design de 1366 px de largura)
+  grade: { linhas: [4, 4, 4, 3], centroX: 683, passoX: 270, topoY: 167.4, passoY: 285.5 },
+
   // Mensagem do pop-up das modalidades com `popup: true` (ver data/modalidades.js).
   popupMensagem: 'Está modalidade<br>não está mais em vigor'
 };

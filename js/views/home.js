@@ -9,12 +9,27 @@
   VP.views.home = function () {
     const { esc, pos, asset } = VP;
 
+    // Posição de cada ícone: grade uniforme calculada a partir de VP.config.grade (linhas centralizadas).
+    const g = VP.config.grade;
+    const posicoes = [];
+    g.linhas.forEach((qtd, linha) => {
+      for (let col = 0; col < qtd; col++) {
+        posicoes.push({
+          cx: g.centroX + (col - (qtd - 1) / 2) * g.passoX,   // centro horizontal do ícone
+          cy: g.topoY + linha * g.passoY                      // centro vertical do ícone
+        });
+      }
+    });
+
     // Ícone + rótulo formam um único link, para o hover animar os dois juntos.
-    const itens = VP.modalidades.map((m, i) => `
-      <a class="a item" href="#/${m.id}" aria-label="${esc(m.nome)}" style="${pos(m.ix, m.iy, m.is)};--i:${i}">
-        <img src="${asset('icons/home/' + m.id + '.png')}" alt="" width="${m.is}" height="${m.is}">
-        <span class="a lbl t ${m.plain ? 'plain' : ''}" style="${pos(m.lx + m.lw / 2 - 100 - m.ix, m.ly - m.iy, 200)};--fs:20.49">${VP.rotulosHome[m.id] || esc(m.nome)}</span>
-      </a>`).join('');
+    const itens = VP.modalidades.map((m, i) => {
+      const tam = m.tamanho || 200, p = posicoes[i] || { cx: 0, cy: 0 };
+      return `
+      <a class="a item" href="#/${m.id}" aria-label="${esc(m.nome)}" style="${pos((p.cx - tam / 2).toFixed(2), (p.cy - tam / 2).toFixed(2), tam)};--i:${i}">
+        <img src="${asset('icons/home/' + m.id + '.png')}" alt="" width="${tam}" height="${tam}">
+        <span class="a lbl t ${m.plain ? 'plain' : ''}" style="${pos(tam / 2 - 100, tam / 2 + 99.4, 200)};--fs:20.49">${VP.rotulosHome[m.id] || esc(m.nome)}</span>
+      </a>`;
+    }).join('');
 
     VP.app.innerHTML = `
       <section class="sec hero">
@@ -29,7 +44,7 @@
         </div>
       </section>
       <section class="sec grid-sec">
-        <div class="stage" style="--h:1227.2">
+        <div class="stage" style="--h:${(g.topoY + (g.linhas.length - 1) * g.passoY + 203).toFixed(1)}">
           ${itens}
         </div>
       </section>

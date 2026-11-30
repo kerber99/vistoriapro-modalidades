@@ -30,7 +30,7 @@ css/
   responsive.css      Celular (<= 760px) e "reduzir movimento". Sempre por último
 data/                 ← o que o time de conteúdo/produto edita
   config.js           Configuração (contêiner, pasta de assets, vídeo, mensagem do pop-up)
-  modalidades.js      Lista das modalidades da home (id, nome, posição do ícone)
+  modalidades.js      Lista das modalidades da home (id, nome). A ordem define a posição na grade
   conteudo.js         Textos de cada modalidade (antiga / nova), alinhamento e botões
 js/
   utils.js            esc(), pos(), md(), asset(), SETA
@@ -73,7 +73,7 @@ Edite `data/conteudo.js`. Formato: `**negrito**`, linha em branco = novo parágr
 Treinamento usa `texto` + `botoes: [{ texto, href }]` (botões verdes).
 
 ### Adicionar uma modalidade
-1. Linha nova em `data/modalidades.js` (`id`, `nome`, posição do ícone `ix/iy/is` e do rótulo `lx/ly/lw`).
+1. Linha nova em `data/modalidades.js` (`id`, `nome`). A posição é automática: a grade (ícones por linha, espaçamentos) fica em `VP.config.grade`, em `data/config.js`.
 2. Ícones `assets/icons/home/<id>.png` e `assets/icons/detail/<id>.png`.
 3. Texto em `data/conteudo.js` com a mesma chave `<id>`.
 
