@@ -65,7 +65,7 @@
            <img class="a d-icon" style="${pos(154.5, 321.35, 250)}" src="${asset('icons/detail/' + m.id + '.png')}" alt="">
            <div class="a t detail-name" style="${pos(128.6, 573.6, 301.1)};--fs:36.3">${esc(m.nome)}</div>
            <div class="a ptxt j" style="${pos(529.6, 292.8, 725.8)}">${md(c.texto || '')}</div>
-           ${botoes.map((b, i) => `<a class="a btn-verde" style="${pos(i ? 684 : 107, 847, i ? 574 : 541)};height:calc(147 * var(--u))" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.texto)}</a>`).join('')}
+           ${botoes.map((b, i) => `<a class="a btn-verde" style="${pos(i ? 684 : 107, 847, i ? 574 : 541)};height:calc(147 * var(--u))" href="${esc(/^(https?:|mailto:|tel:|\/)/.test(b.href) ? b.href : asset(b.href))}" target="_blank" rel="noopener">${esc(b.texto)}</a>`).join('')}
          </div>`;
 
     VP.app.innerHTML = `

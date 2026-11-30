@@ -39,7 +39,8 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
 | Fazer uma modalidade **só mostrar o aviso** (pop-up) | `data/modalidades.js` | Coloque `popup: true` na linha dela |
 | **Adicionar** uma modalidade | `data/modalidades.js` + `data/conteudo.js` + `assets/icons/` | Ver seção 3 |
 | Mudar **telefones, endereço, e-mail** | `js/views/footer.js` | Edite o HTML do rodapé |
-| Mudar os **botões verdes** do Treinamento | `data/conteudo.js` | `botoes` da modalidade `treinamento` |
+| Mudar os **botões verdes** do Treinamento | `data/conteudo.js` | `botoes` da modalidade `treinamento`. `href` pode ser link completo ou um arquivo de `assets/` |
+| Trocar o **PDF do passo a passo** do aplicativo | `assets/passo-a-passo-aplicativo.pdf` | Substitua o arquivo mantendo o mesmo nome |
 | Mudar as **cores** | `css/base.css` | Variáveis em `:root` (`--navy`, `--blue`, `--green-*`…) |
 | Mudar cor dos botões **Antiga (vermelho)** / **Nova (verde)** | `css/detail.css` | `.panel.antiga .pill` / `.panel.nova .pill` |
 | Fazer os painéis já **abrirem expandidos** | `js/views/detail.js` | `ABRIR_EXPANDIDOS = true` |
