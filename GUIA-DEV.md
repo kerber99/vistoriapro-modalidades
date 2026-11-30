@@ -1,0 +1,156 @@
+# Guia do desenvolvedor — por onde começar
+
+Este guia é o passo a passo para **rodar, alterar, testar e publicar** a página. Para a visão geral e a integração ao app,
+veja o [README.md](README.md).
+
+> Resumo: é HTML + CSS + JavaScript puro, **sem instalar nada**. Edite os arquivos, recarregue o navegador.
+
+---
+
+## 1. Rodar na sua máquina (2 minutos)
+
+```powershell
+git clone https://github.com/kerber99/vistoriapro-modalidades.git
+cd vistoriapro-modalidades
+```
+
+Depois, **um** dos jeitos:
+
+| Sistema | Como |
+| --- | --- |
+| Windows | Dois cliques em `abrir-site.bat` (abre `http://localhost:8765`) |
+| Qualquer um | `npx serve .` ou `python -m http.server 8000` e abra o endereço mostrado |
+
+Por que um servidor? O **vídeo do YouTube só toca em http/https**. Abrindo o `index.html` direto do disco, tudo funciona,
+menos o player (aparece a capa com um link para o YouTube).
+
+Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não há build nem "compilar".
+
+---
+
+## 2. "Quero mudar X" → qual arquivo?
+
+| Quero… | Arquivo | O que fazer |
+| --- | --- | --- |
+| Corrigir/atualizar um **texto** das modalidades | `data/conteudo.js` | Edite o texto da modalidade (antiga/nova) |
+| Mudar **valor, procedimento, local** de uma modalidade | `data/conteudo.js` | Idem |
+| Trocar o **vídeo** do YouTube | `data/config.js` | `videoId` (o código que vem depois de `v=` na URL) |
+| Mudar a **mensagem do pop-up** | `data/config.js` | `popupMensagem` |
+| Fazer uma modalidade **só mostrar o aviso** (pop-up) | `data/modalidades.js` | Coloque `popup: true` na linha dela |
+| **Adicionar** uma modalidade | `data/modalidades.js` + `data/conteudo.js` + `assets/icons/` | Ver seção 3 |
+| Mudar **telefones, endereço, e-mail** | `js/views/footer.js` | Edite o HTML do rodapé |
+| Mudar os **botões verdes** do Treinamento | `data/conteudo.js` | `botoes` da modalidade `treinamento` |
+| Mudar as **cores** | `css/base.css` | Variáveis em `:root` (`--navy`, `--blue`, `--green-*`…) |
+| Mudar cor dos botões **Antiga (vermelho)** / **Nova (verde)** | `css/detail.css` | `.panel.antiga .pill` / `.panel.nova .pill` |
+| Fazer os painéis já **abrirem expandidos** | `js/views/detail.js` | `ABRIR_EXPANDIDOS = true` |
+| Mudar **animações** (hover, entrada, pop-up) | `css/home.css`, `css/detail.css`, `css/popup.css` | Procure por `transition` e `@keyframes` |
+| Mudar o visual no **celular** | `css/responsive.css` | Bloco `@media (max-width: 760px)` |
+| Trocar **logo/imagens** | `assets/` | Substitua o arquivo mantendo o mesmo nome |
+| Mudar um **link** (botão, voltar, logo) | `js/views/detail.js` ou `js/views/home.js` | Atributos `href` |
+
+---
+
+## 3. Receitas passo a passo
+
+### 3.1 Editar o texto de uma modalidade
+1. Abra `data/conteudo.js` e localize a modalidade pelo `id` (ex.: `"revenda"`).
+2. Edite `antiga` (painel rosa) e/ou `nova` (painel verde).
+3. Formatação do texto: `**negrito**`, linha em branco = novo parágrafo, `\n` simples = quebra de linha.
+
+```js
+"revenda": {
+  "antiga": "**Modalidade:** Vistoria de Identificação Veicular\n\n**Local que era feito:** ...",
+  "nova":   "**Tipo:** Segurança Veicular\n\n**Valor:** Conforme tabela vigente do Detran-SP. ...",
+  "alinhar": ["j", "s"]   // alinhamento dos dois painéis: j = justificado, s = esquerda
+}
+```
+4. Salve, `Ctrl+F5`, abra `#/revenda` e clique nos dois botões coloridos para conferir.
+
+> Cuidado com aspas e vírgulas: um erro de sintaxe em `conteudo.js` deixa as páginas sem texto. O console do navegador (F12) mostra a linha do erro.
+
+### 3.2 Adicionar uma nova modalidade
+1. `data/modalidades.js`: copie uma linha existente e mude `id` (sem espaços/acentos, ex.: `"minha-modalidade"`), `nome` e a posição
+   (`ix`, `iy`, `lx`, `ly`…; unidades do design de 1366 px — pegue uma vizinha como referência).
+2. `assets/icons/home/<id>.png` (ícone da grade) e `assets/icons/detail/<id>.png` (ícone na página).
+3. `data/conteudo.js`: crie a chave `"minha-modalidade"` com `antiga`, `nova` e `alinhar`.
+4. Abra `#/minha-modalidade` para testar.
+
+### 3.3 Mexer no CSS sem quebrar o layout
+O design é **proporcional**: tudo é medido em `calc(N * var(--u))`, onde `--u` é "1 px do design de 1366 px" e escala com a tela.
+
+- Em telas largas, **mantenha o padrão** `calc(N * var(--u))`; não use `px` fixos, ou o item não acompanha a tela.
+- Para mover/dimensionar um elemento, use os valores `x, y, largura` (função `VP.pos(x, y, w)` nos arquivos `js/views/`).
+- No celular (≤ 760 px) as páginas de modalidade viram uma coluna normal, em `px` (veja `css/responsive.css`).
+- A ordem dos `<link>` no `index.html` importa: **`responsive.css` sempre por último**.
+
+### 3.4 Um vídeo diferente por modalidade (hoje é um só)
+1. Em `data/conteudo.js`, adicione `"videoId": "XXXXXXXXXXX"` na modalidade.
+2. Em `js/views/detail.js`, na função `videoHtml(m)`, troque `const id = VP.config.videoId;` por
+   `const id = ((VP.conteudo || {})[m.id] || {}).videoId || VP.config.videoId;`.
+
+---
+
+## 4. Como o código está organizado (mapa mental)
+
+```
+index.html  →  carrega CSS, data/*.js e js/*.js
+data/       →  os DADOS (o que aparece)                      ← mexa aqui na maioria das vezes
+js/views/   →  funções que montam o HTML de cada tela (home, detail, footer)
+js/features/→  comportamentos (painéis expandir/recolher, vídeo, pop-up)
+js/router.js→  decide qual tela mostrar pela URL (#/, #/<id>)
+js/main.js  →  VP.init(): liga tudo
+css/        →  estilos por área
+```
+
+Fluxo ao abrir `#/revenda`: `router.js` acha `revenda` em `VP.modalidades` → chama `VP.views.detail(m)` → ela lê o texto em
+`VP.conteudo['revenda']` e escreve o HTML em `VP.app` → `features/panels.js` cuida do clique nos botões.
+
+Todo o JS fica no objeto global `window.VP` (sem `import`/`export`) para funcionar também em `file://`.
+Ao criar um arquivo `.js` novo, siga o mesmo padrão (`(function (VP) { ... })(window.VP = window.VP || {});`) e adicione o
+`<script>` no `index.html` **antes** de `js/main.js`.
+
+---
+
+## 5. Antes de enviar uma alteração (checklist)
+
+Abra `http://localhost:8765` (ou o endereço do seu servidor) e confira:
+
+- [ ] **Home:** os 15 ícones aparecem; passar o mouse anima; sem imagem quebrada.
+- [ ] **Uma página de modalidade:** os botões **Modalidade Antiga** e **Nova modalidade** abrem e fecham, com animação.
+- [ ] **Treinamento:** os dois botões verdes abrem os links certos.
+- [ ] **Cidade sem ECV** e **Autorizado Detran:** abrem o pop-up; fecha com o X, clicando e com `Esc`.
+- [ ] **Vídeo:** clicar na capa toca (em http/https).
+- [ ] **Celular:** `F12` → ícone de celular (largura ~390 px): sem rolagem lateral, textos legíveis.
+- [ ] **Console (F12):** sem erros em vermelho.
+
+---
+
+## 6. Enviar e publicar
+
+O site é publicado pelo **GitHub Pages** a partir da branch `main`. Cada push em `main` republica em 1–2 minutos
+(https://kerber99.github.io/vistoriapro-modalidades/).
+
+```powershell
+git checkout -b minha-alteracao      # trabalhe em uma branch
+# ... edite e teste ...
+git add -A
+git commit -m "Descreve o que mudou"
+git push -u origin minha-alteracao   # abra um Pull Request para a main
+```
+
+Ao integrar ao app da VistoriaPro, siga a seção **"Integrar ao aplicativo"** do [README.md](README.md).
+
+---
+
+## 7. Problemas comuns
+
+| Sintoma | Causa provável / solução |
+| --- | --- |
+| Mudei o arquivo e nada mudou | Cache: `Ctrl+F5`. Confirme que está editando o arquivo certo (`data/conteudo.js`, não uma cópia) |
+| Página abre em branco | Erro de sintaxe em algum `.js` (vírgula/aspas). Veja o Console (F12) |
+| Texto de uma modalidade sumiu | Chave de `conteudo.js` diferente do `id` em `modalidades.js` (precisam ser **idênticos**) |
+| Imagem quebrada | Nome do arquivo ≠ `id`, ou `assetsPath` errado em `data/config.js` |
+| Vídeo não toca / "Erro 153" | Página aberta por `file://`. Use `abrir-site.bat` ou um servidor (http/https) |
+| Pop-up não abre | Falta `popup: true` na modalidade em `data/modalidades.js` |
+| Layout "estranho" depois de mexer no CSS | Usou `px` fixo em vez de `calc(N * var(--u))`, ou mudou a ordem dos `<link>` |
+| Estilo do app e da página se misturam | CSS global: use escopo, iframe ou Shadow DOM (ver README → Cuidados) |

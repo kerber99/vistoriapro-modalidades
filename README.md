@@ -6,6 +6,9 @@ página por modalidade, com os painéis recolhíveis **Modalidade Antiga** × **
 Site publicado: https://kerber99.github.io/vistoriapro-modalidades/
 Design de origem (Canva): `DAHaoUFlB2s` (página de 1366 px de largura).
 
+> **Vai mexer no código? Comece pelo [GUIA-DEV.md](GUIA-DEV.md)**: como rodar, "quero mudar X → qual arquivo",
+> receitas passo a passo, checklist de teste, como publicar e problemas comuns.
+
 **Sem build, sem framework, sem dependências de npm.** HTML + CSS + JavaScript puro. Funciona em qualquer hospedagem
 estática (ou dentro de um app), e também abrindo o `index.html` direto do disco.
 
@@ -14,6 +17,7 @@ estática (ou dentro de um app), e também abrindo o `index.html` direto do disc
 ## Estrutura
 
 ```
+GUIA-DEV.md           Passo a passo para o desenvolvedor (rodar, alterar, testar, publicar)
 index.html            Casca da página: carrega os estilos, os dados e os scripts (nessa ordem)
 assets/               Imagens: logo-color/white, pill-compuletra, icons/home/<id>.png, icons/detail/<id>.png
 css/
