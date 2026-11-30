@@ -35,6 +35,7 @@ Depois de editar um arquivo: **`Ctrl+F5`** no navegador (limpa o cache). Não h�
 | Corrigir/atualizar um **texto** das modalidades | `data/conteudo.js` | Edite o texto da modalidade (antiga/nova) |
 | Mudar **valor, procedimento, local** de uma modalidade | `data/conteudo.js` | Idem |
 | Trocar o **vídeo** do YouTube | `data/config.js` | `videoId` (o código que vem depois de `v=` na URL) |
+| **Esconder/mostrar o vídeo** de uma modalidade | `data/modalidades.js` | `semVideo: true` na linha dela (hoje: os dois "Pesado"). Apague o campo para o vídeo voltar |
 | Mudar a **mensagem do pop-up** | `data/config.js` | `popupMensagem` |
 | Fazer uma modalidade **só mostrar o aviso** (pop-up) | `data/modalidades.js` | Coloque `popup: true` na linha dela |
 | **Adicionar** uma modalidade | `data/modalidades.js` + `data/conteudo.js` + `assets/icons/` | Ver seção 3 |
