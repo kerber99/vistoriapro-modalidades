@@ -53,7 +53,7 @@ window.VP.conteudo = {
     "texto": "Realizada com o objetivo de capacitar e familiarizar a equipe com o novo sistema de vistoria, permitindo a adaptação aos processos e funcionalidades da plataforma, além de possibilitar o treinamento de novos vistoriadores em um ambiente de aprendizado e prática.\n\n**Tipo:** Segurança Veicular\n\n**Modalidade:** Treinamento",
     "botoes": [
       {
-        "texto": "Passo a Passo Instalação do Aplicativo",
+        "texto": "Passo a Passo da Instalação do Aplicativo",
         "detalhe": "PDF · 9 MB",
         "href": "passo-a-passo-aplicativo.pdf"
       },
