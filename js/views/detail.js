@@ -30,7 +30,7 @@
     const { esc, pos } = VP;
     const id = VP.config.videoId;
     return `
-      <p class="a t watch" style="${pos(283, 254.9, 800)};--fs:31.47">Assista nossos contéudos no Youtube</p>
+      <p class="a t watch" style="${pos(283, 254.9, 800)};--fs:31.47">Assista nossos conteúdos no Youtube</p>
       <div class="a video" style="${pos(124.5, 310.8, 1115)};height:calc(626.7 * var(--u))">
         <button type="button" class="yt-facade" data-video="${id}" aria-label="Reproduzir vídeo: ${esc(m.nome)}">
           <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" loading="lazy"
