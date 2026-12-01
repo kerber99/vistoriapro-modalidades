@@ -25,5 +25,5 @@ window.VP.config = {
   grade: { linhas: [4, 4, 4, 3], centroX: 683, passoX: 270, topoY: 167.4, passoY: 285.5 },
 
   // Mensagem do pop-up das modalidades com `popup: true` (ver data/modalidades.js).
-  popupMensagem: 'Está modalidade<br>não está mais em vigor'
+  popupMensagem: 'Esta modalidade<br>não está mais em vigor'
 };
